@@ -38,6 +38,24 @@ describe('procesarFilaExcel', () => {
     expect(resultado.participantes).toHaveLength(0)
   })
 
+  it('imprime la fecha del evento en español sin año al procesar una fecha ISO', () => {
+    const resultado = procesarFilaExcel(
+      {
+        ...filaBase,
+        participaComo: 'Participante',
+        nombreEvento: 'Congreso de Computación',
+        fechaConstancia: '2024-12-14',
+        textoPersonalizado: null,
+      },
+      new Map(),
+      ROLES_RECONOCIDOS,
+    )
+
+    expect(resultado.error).toBeNull()
+    expect(resultado.fechaConstancia).toBe('14 de Diciembre de 2024')
+    expect(resultado.textoGenerado).toContain('llevado a cabo el 14 de diciembre,')
+  })
+
   it.each([
     'Participante',
     'Ganadora',

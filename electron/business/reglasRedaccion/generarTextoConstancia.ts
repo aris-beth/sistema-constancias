@@ -1,6 +1,7 @@
 import type { ArticuloEvento, Modalidad } from '../../../shared/types/evento'
 import { formaPreposicionalEvento, inferirArticuloEvento } from './articuloEvento'
 import { esUniversidadBUAP } from '../instituciones'
+import { formatearFechaConstancia } from '../validacion/validarFilaExcel'
 
 export { esUniversidadBUAP } from '../instituciones'
 
@@ -110,7 +111,12 @@ function fraseFechaEvento(fechaConstancia: string | null | undefined): string {
   if (!fecha) {
     throw new Error('La constancia requiere una fecha del evento.')
   }
-  const sinPrefijo = /^del\s+/i.test(fecha) ? fecha.replace(/^del\s+/i, '') : fecha
+  const fechaFormateada = formatearFechaConstancia(fecha)
+    .replace(/\s+de\s+\d{4}$/i, '')
+    .toLocaleLowerCase('es-MX')
+  const sinPrefijo = /^del\s+/i.test(fechaFormateada)
+    ? fechaFormateada.replace(/^del\s+/i, '')
+    : fechaFormateada
   const esRango = /^\d{1,2}\s+(?:al|a)\s+\d{1,2}\s+de\s+/i.test(sinPrefijo)
   return esRango ? `del ${sinPrefijo}` : `el ${sinPrefijo}`
 }

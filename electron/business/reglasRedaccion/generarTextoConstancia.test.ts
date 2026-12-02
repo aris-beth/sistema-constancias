@@ -20,12 +20,17 @@ describe('generarTextoConstancia', () => {
         nombreEvento: 'Congreso 2026',
         articuloEvento: 'del',
       }).textoGenerado,
-    ).toBe('Por su participación en el Congreso 2026, llevado a cabo el 3 de diciembre de 2026, en la Facultad de Ciencias de la Computación de la BUAP.')
+    ).toBe('Por su participación en el Congreso 2026, llevado a cabo el 3 de diciembre, en la Facultad de Ciencias de la Computación de la BUAP.')
   })
 
   it.each([
-    ['1 al 6 de enero de 2026', 'llevado a cabo del 1 al 6 de enero de 2026'],
-    ['6 de enero de 2026', 'llevado a cabo el 6 de enero de 2026'],
+    ['2024-12-14', 'llevado a cabo el 14 de diciembre'],
+    ['14/12/2024', 'llevado a cabo el 14 de diciembre'],
+    ['14 de DICIEMBRE de 2024', 'llevado a cabo el 14 de diciembre'],
+    ['6 de enero de 2026', 'llevado a cabo el 6 de enero'],
+    ['1 al 6 de enero de 2026', 'llevado a cabo del 1 al 6 de enero'],
+    ['del 1 al 6 de ENERO de 2026', 'llevado a cabo del 1 al 6 de enero'],
+    ['6 de enero', 'llevado a cabo el 6 de enero'],
   ])('usa el artículo adecuado para la fecha %s', (fechaConstancia, textoEsperado) => {
     expect(
       generarTextoConstancia({
@@ -56,7 +61,7 @@ describe('generarTextoConstancia', () => {
 
   it('conserva la sede normal para participantes BUAP', () => {
     expect(generarTextoConstancia(datosBase).textoGenerado).toBe(
-      'Por su valiosa labor como Organizador, del Congreso 2026, llevado a cabo el 3 de diciembre de 2026, en la Facultad de Ciencias de la Computación de la BUAP.',
+      'Por su valiosa labor como Organizador, del Congreso 2026, llevado a cabo el 3 de diciembre, en la Facultad de Ciencias de la Computación de la BUAP.',
     )
   })
 
@@ -70,7 +75,7 @@ describe('generarTextoConstancia', () => {
         }),
       ).toEqual({
         textoGenerado:
-            'Por su valiosa labor como Organizador, del Congreso 2026, llevado a cabo el 3 de diciembre de 2026, en la Facultad de Ciencias de la Computación de la BUAP.',
+            'Por su valiosa labor como Organizador, del Congreso 2026, llevado a cabo el 3 de diciembre, en la Facultad de Ciencias de la Computación de la BUAP.',
         esPersonalizado: false,
         universidadExterna: null,
       })
@@ -184,7 +189,7 @@ describe('generarTextoConstancia', () => {
         duracion: '8 horas',
       }).textoGenerado,
     ).toBe(
-      'Por su asistencia al taller “Diseño de interfaces”, impartido en el marco del Congreso 2026, realizado del 7 al 9 de diciembre de 2026, con una duración de 8 horas, en la Facultad de Ciencias de la Computación de la BUAP.',
+      'Por su asistencia al taller “Diseño de interfaces”, impartido en el marco del Congreso 2026, realizado del 7 al 9 de diciembre, con una duración de 8 horas, en la Facultad de Ciencias de la Computación de la BUAP.',
     )
   })
 
@@ -196,7 +201,7 @@ describe('generarTextoConstancia', () => {
         nombrePonencia: 'mejor proyecto integrador',
       }).textoGenerado,
     ).toBe(
-      'Por ser mejor proyecto integrador en el Congreso 2026, llevado a cabo el 3 de diciembre de 2026, en la Facultad de Ciencias de la Computación de la BUAP.',
+      'Por ser mejor proyecto integrador en el Congreso 2026, llevado a cabo el 3 de diciembre, en la Facultad de Ciencias de la Computación de la BUAP.',
     )
   })
 
